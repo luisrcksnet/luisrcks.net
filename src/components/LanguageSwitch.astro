@@ -1,0 +1,68 @@
+---
+import type { Locale } from '../data/profile';
+import { route, ui, type Page } from '../data/ui';
+
+interface Props {
+  locale: Locale;
+  page: Page;
+}
+
+const { locale, page } = Astro.props;
+---
+
+<nav class="language-switch" aria-label={ui[locale].language}>
+  <a
+    href={route('en', page)}
+    lang="en"
+    hreflang="en"
+    aria-label="English"
+    aria-current={locale === 'en' ? 'page' : undefined}
+  >EN</a>
+  <a
+    href={route('es', page)}
+    lang="es"
+    hreflang="es"
+    aria-label="Español"
+    aria-current={locale === 'es' ? 'page' : undefined}
+  >ES</a>
+</nav>
+
+<style>
+  .language-switch {
+    display: inline-flex;
+    align-items: center;
+    font: 500 0.75rem/1 var(--font-metadata);
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2rem;
+    min-block-size: 2.15rem;
+    padding-inline: 0.25rem;
+    color: var(--muted);
+  }
+
+  a + a {
+    position: relative;
+  }
+
+  a + a::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    block-size: 0.85rem;
+    border-inline-start: 1px solid var(--line);
+  }
+
+  a:hover,
+  a[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 0.25em;
+  }
+</style>

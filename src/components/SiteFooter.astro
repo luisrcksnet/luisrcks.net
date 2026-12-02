@@ -1,0 +1,36 @@
+---
+import { profile, type Locale } from '../data/profile';
+import { ui } from '../data/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="shell footer-layout flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+    <h2>{ui[locale].contact}</h2>
+    <ul class="flex flex-wrap gap-x-7 gap-y-2" role="list">
+      <li><a class="text-link" href={`mailto:${profile.email}`}>{profile.email} <span aria-hidden="true">↗</span></a></li>
+      <li><a class="text-link" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-block-start: 1px solid var(--line);
+    padding-block: 1.75rem 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  a {
+    font: 400 0.8rem/1.5 var(--font-metadata);
+  }
+</style>

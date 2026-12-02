@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --canvas: #07080c;
+  --surface: #0e1117;
+  --ink: #f3f4f6;
+  --muted: #9ca3af;
+  --line: #272d38;
+  --accent: #e5a952;
+  --sapphire: #38bdf8;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-metadata: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #fafafa;
+  --surface: #fff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --accent: #8a4c10;
+  --sapphire: #0e7490;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-wrap: anywhere;
+}
+
+a:focus-visible,
+button:focus-visible,
+main:focus-visible {
+  outline: 2px solid var(--sapphire);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--canvas);
+  background: var(--accent);
+}
+
+.shell {
+  width: min(100% - 3.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.65rem;
+  inset-inline-start: 1rem;
+  padding: 0.55rem 0.9rem;
+  transform: translateY(calc(-100% - 1rem));
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.text-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+}
+
+.text-link:hover,
+.text-link span {
+  color: var(--accent);
+}
+
+@media (max-width: 42rem) {
+  .shell {
+    width: calc(100% - 2rem);
+  }
+}
+
+@media print {
+  .skip-link {
+    display: none;
+  }
+}
