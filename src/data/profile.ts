@@ -2,7 +2,7 @@ export type Locale = 'en' | 'es';
 type Localized<T = string> = Record<Locale, T>;
 
 export const profile = {
-  publicName: 'Luis',
+  publicName: 'luisrcks.net',
   headline: {
     en: 'Data Engineer · AI Systems & Automation',
     es: 'Ingeniero de datos · Sistemas de IA y automatización',
