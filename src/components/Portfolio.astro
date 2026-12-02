@@ -23,7 +23,7 @@ const description = `${profile.headline[locale]}. ${profile.location[locale]} ·
     <div class="hero">
       <div class="hero-intro">
         <div>
-          <h1>{profile.publicName}</h1>
+          <h1>luisrcks<span class="domain-tld">.net</span></h1>
           <p class="headline">{profile.headline[locale]}</p>
           <p class="intro">{profile.intro[locale]}</p>
         </div>
@@ -111,9 +111,13 @@ const description = `${profile.headline[locale]}. ${profile.location[locale]} ·
   }
 
   h1 {
-    margin-inline-start: -0.035em;
-    font: 400 clamp(5.3rem, 12vw, 9.2rem)/0.82 var(--font-display);
-    letter-spacing: -0.045em;
+    margin-inline-start: -0.03em;
+    font: 400 clamp(3.3rem, 8.8vw, 7.2rem)/0.88 var(--font-display);
+    letter-spacing: -0.04em;
+  }
+
+  .domain-tld {
+    color: var(--accent);
   }
 
   .headline {
